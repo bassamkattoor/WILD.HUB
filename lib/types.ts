@@ -1,0 +1,20 @@
+export type Role = "admin" | "crew";
+export type Profile = { id: string; email: string | null; full_name: string; phone: string | null; role: Role; active: boolean };
+export type EventStatus = "Enquiry" | "Confirmed" | "Done" | "Cancelled";
+export type BudgetLine = { id?: string; event_id?: string; position?: number; service: string; qty: number | null; rate: number; cost: number | null; vendor: string | null };
+export type EventRow = {
+  id: string; name: string; client: string | null; client_phone: string | null; event_date: string | null; venue: string | null;
+  status: EventStatus; lead: string | null; discount: number; advance: number; paid: number; amount: number; notes: string | null;
+  confirmed_on: string | null; enquiry_id: string | null; budget_lines?: BudgetLine[];
+};
+export type Item = { id: string; name: string; unit: string | null; warn_at: number; perishable: boolean; match_words: string | null; notes: string | null };
+export type StockMove = { id: string; move_date: string; item_id: string; qty: number; cost: number | null; vendor: string | null; note: string | null };
+export type Need = { id?: string; event_id: string; item_id: string; qty: number };
+export type Rate = { id: string; service: string; rate: number | null; cost: number | null; position: number };
+export type Enquiry = { id: string; received_at: string; name: string; phone: string | null; email: string | null; org: string | null; event_type: string | null;
+  event_date: string | null; city: string | null; guests: string | null; budget: string | null; needs: string | null; notes: string | null;
+  status: "New" | "Contacted" | "Quoted" | "Booked" | "Lost"; event_id: string | null };
+export type Task = { id: string; title: string; event_id: string | null; assignee_id: string | null; assignee: string | null; due: string | null; status: "To do" | "Doing" | "Done"; note: string | null };
+export type ChecklistStep = { id: string; template: string; task: string; days_before: number; assignee: string | null; position: number };
+export type CrewJob = { id: string; kind: "opening" | "assignment"; event_id: string; duty: string | null; pay: number; slots: number; opening_id: string | null;
+  profile_id: string | null; person: string | null; status: "Open" | "Closed" | "Applied" | "Assigned" | "Done" | "Declined"; paid: number; paid_on: string | null; note: string | null };
